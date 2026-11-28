@@ -1,15 +1,39 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Muhammad Sigit Laksono — Cloud Architect</title>
+    <meta name="description"
+        content="Personal portfolio of Muhammad Sigit Laksono, Cloud Architect & Senior Cloud Engineer experienced in AWS, Azure, cloud migration, disaster recovery, and enterprise networking.">
+    <link rel="canonical" href="https://sigitlaksono.my.id/">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sigitlaksono.my.id/">
+    <meta property="og:title" content="Muhammad Sigit Laksono — Cloud Architect">
+    <meta property="og:description"
+        content="Cloud Architect & Senior Cloud Engineer experienced in AWS, Azure, cloud migration, disaster recovery, and enterprise networking.">
+    <meta property="og:image" content="https://sigitlaksono.my.id/img/profile-md.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Muhammad Sigit Laksono — Cloud Architect">
+    <meta name="twitter:description"
+        content="Cloud Architect & Senior Cloud Engineer experienced in AWS, Azure, cloud migration, disaster recovery, and enterprise networking.">
+    <meta name="twitter:image" content="https://sigitlaksono.my.id/img/profile-md.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='28'%3ESL%3C/text%3E%3C/svg%3E">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
@@ -23,43 +47,56 @@
 <body>
 
     <!-- Mobile Header -->
-    <div class="mobile-header">
-        <div class="fw-bolder fs-5 tracking-tighter">SIGIT <span style="color: var(--primary-orange);">LAKSONO</span>
-        </div>
-        <button class="btn border-0 p-0" id="menuToggle"><i data-lucide="menu" size="28"></i></button>
-    </div>
+    <header class="mobile-header">
+        <div class="fw-bolder fs-5 tracking-tighter">SIGIT <span class="text-orange">LAKSONO</span></div>
+        <button type="button" class="btn border-0 p-0" id="menuToggle" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="sidebar">
+            <i data-lucide="menu" width="28" height="28" aria-hidden="true"></i>
+        </button>
+    </header>
 
-    <div class="overlay" id="overlay"></div>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
 
     <!-- Sidebar Navigation -->
-    <nav class="sidebar" id="sidebar">
-        <button class="btn-close-sidebar d-lg-none" id="closeSidebar"><i data-lucide="x" size="20"></i></button>
+    <nav class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <button type="button" class="btn-close-sidebar d-lg-none" id="closeSidebar" aria-label="Close navigation menu">
+            <i data-lucide="x" width="20" height="20" aria-hidden="true"></i>
+        </button>
 
         <div class="profile-card">
             <div class="profile-img-container">
-                <img src="img/profile.jpg" alt="Sigit">
+                <picture>
+                    <source srcset="img/profile-sm.webp" type="image/webp">
+                    <img src="img/profile-sm.jpg" alt="Muhammad Sigit Laksono" width="140" height="140"
+                        loading="eager" decoding="async">
+                </picture>
             </div>
             <h1 class="h6 fw-bold mb-1">SIGIT LAKSONO</h1>
-            <p class="text-orange fw-bold"
-                style="color: var(--primary-orange); font-size: 0.65rem; letter-spacing: 0.2em;">CLOUD ARCHITECT</p>
+            <p class="text-orange fw-bold sidebar-role">CLOUD ARCHITECT</p>
         </div>
 
         <div class="nav-links flex-grow-1">
-            <a href="#about" class="nav-link active"><i data-lucide="user" size="18"></i> About</a>
-            <a href="#skills" class="nav-link"><i data-lucide="code-2" size="18"></i> Skills</a>
-            <a href="#experience" class="nav-link"><i data-lucide="briefcase" size="18"></i> Experience</a>
-            <a href="#projects" class="nav-link"><i data-lucide="layout" size="18"></i> Projects</a>
-            <a href="#certifications" class="nav-link"><i data-lucide="award" size="18"></i> Certifications</a>
-            <a href="#community" class="nav-link"><i data-lucide="users" size="18"></i> Community</a>
-            <a href="#education" class="nav-link"><i data-lucide="graduation-cap" size="18"></i> Education</a>
+            <a href="#about" class="nav-link active"><i data-lucide="user" width="18" height="18" aria-hidden="true"></i> About</a>
+            <a href="#skills" class="nav-link"><i data-lucide="code-2" width="18" height="18" aria-hidden="true"></i> Skills</a>
+            <a href="#experience" class="nav-link"><i data-lucide="briefcase" width="18" height="18" aria-hidden="true"></i> Experience</a>
+            <a href="#projects" class="nav-link"><i data-lucide="layout" width="18" height="18" aria-hidden="true"></i> Projects</a>
+            <a href="#certifications" class="nav-link"><i data-lucide="award" width="18" height="18" aria-hidden="true"></i> Certifications</a>
+            <a href="#community" class="nav-link"><i data-lucide="users" width="18" height="18" aria-hidden="true"></i> Community</a>
+            <a href="#education" class="nav-link"><i data-lucide="graduation-cap" width="18" height="18" aria-hidden="true"></i> Education</a>
         </div>
 
         <div class="mt-auto d-flex justify-content-center gap-3 border-top pt-4">
-            <a href="https://www.linkedin.com/in/m-sigitlaksono/" target="_blank" class="text-secondary"><i
-                    data-lucide="linkedin" size="20"></i></a>
-            <a href="https://github.com/sigit-laksono" target="_blank" class="text-secondary"><i data-lucide="github"
-                    size="20"></i></a>
-            <a href="mailto:sigitlaksono926@gmail.com" class="text-secondary"><i data-lucide="mail" size="20"></i></a>
+            <a href="https://www.linkedin.com/in/m-sigitlaksono/" target="_blank" rel="noopener noreferrer"
+                class="text-secondary" aria-label="LinkedIn profile">
+                <i data-lucide="linkedin" width="20" height="20" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/sigit-laksono" target="_blank" rel="noopener noreferrer" class="text-secondary"
+                aria-label="GitHub profile">
+                <i data-lucide="github" width="20" height="20" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:sigitlaksono926@gmail.com" class="text-secondary" aria-label="Send email">
+                <i data-lucide="mail" width="20" height="20" aria-hidden="true"></i>
+            </a>
         </div>
     </nav>
 
@@ -70,10 +107,10 @@
             <span class="section-title-badge">Overview</span>
             <h2 class="hero-title">Muhammad <br><span class="gradient-text">Sigit Laksono.</span></h2>
             <div class="subheading mb-4 fw-bold text-muted d-flex align-items-center gap-2">
-                <i data-lucide="map-pin" size="18"></i> Jakarta, Indonesia
+                <i data-lucide="map-pin" width="18" height="18" aria-hidden="true"></i> Jakarta, Indonesia
             </div>
             <p class="lead text-muted mb-5" style="max-width: 800px; line-height: 1.8;">
-                I am Experienced in leveraging AWS based cloud solutions to deliver reliable and scalable architecture.
+                I am experienced in leveraging AWS-based cloud solutions to deliver reliable and scalable architecture.
                 A proactive approach to optimizing infrastructure and security ensures optimal performance, while
                 supporting business efficiency and effective collaboration to achieve higher strategic value.
             </p>
@@ -88,17 +125,17 @@
             </div>
 
             <div class="filter-container">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="admin">Server Admin</button>
-                <button class="filter-btn" data-filter="networking">Networking</button>
-                <button class="filter-btn" data-filter="cloud">Cloud</button>
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="admin">Server Admin</button>
+                <button type="button" class="filter-btn" data-filter="networking">Networking</button>
+                <button type="button" class="filter-btn" data-filter="cloud">Cloud</button>
             </div>
 
             <div class="row g-4" id="skills-grid">
                 <!-- Linux Server -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="admin">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="terminal" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="terminal" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">Linux Server</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Server Admin</span>
@@ -110,7 +147,7 @@
                 <!-- Docker -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="admin">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="container" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="container" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">Docker</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Server Admin</span>
@@ -122,7 +159,7 @@
                 <!-- Proxmox -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="admin">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="server" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="server" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">Proxmox</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Server Admin</span>
@@ -134,7 +171,7 @@
                 <!-- Cisco -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="networking">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="network" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="network" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">Cisco</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Networking</span>
@@ -143,11 +180,11 @@
                     </div>
                 </div>
 
-                <!-- Mikrotik -->
+                <!-- MikroTik -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="networking">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="router" size="28"></i></div>
-                        <h3 class="skill-title">Mikrotik</h3>
+                        <div class="skill-icon"><i data-lucide="router" width="28" height="28" aria-hidden="true"></i></div>
+                        <h3 class="skill-title">MikroTik</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Networking</span>
                             <span class="meta-level">Expert</span>
@@ -158,7 +195,7 @@
                 <!-- AWS -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="cloud">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="cloud" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="cloud" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">AWS</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Cloud</span>
@@ -170,7 +207,7 @@
                 <!-- Azure -->
                 <div class="col-xl-4 col-md-6 skill-item" data-category="cloud">
                     <div class="skill-card">
-                        <div class="skill-icon"><i data-lucide="cloud-sun" size="28"></i></div>
+                        <div class="skill-icon"><i data-lucide="cloud-sun" width="28" height="28" aria-hidden="true"></i></div>
                         <h3 class="skill-title">Microsoft Azure</h3>
                         <div class="skill-meta">
                             <span class="meta-category">Cloud</span>
@@ -192,21 +229,19 @@
                 <div class="d-flex flex-column flex-md-row justify-content-between mb-4 gap-3">
                     <div>
                         <h4 class="h5 fw-bold mb-1">Senior Cloud Engineer</h4>
-                        <div class="fw-bold small uppercase tracking-wider" style="color: var(--primary-orange);">PT
-                            Dikstra Cipta Solusi</div>
+                        <div class="fw-bold small text-uppercase tracking-wider text-orange">PT Dikstra Cipta Solusi</div>
                     </div>
                     <span class="badge bg-white text-dark border px-4 py-2 fw-bold align-self-start">January 2022 -
                         Present</span>
                 </div>
-                <p class="text-muted small leading-relaxed border-start border-4 ps-4"
-                    style="border-color: var(--primary-orange) !important;">
+                <p class="text-muted small experience-desc border-start border-4 ps-4">
                     As a Senior Cloud Engineer at PT Dikstra Cipta Solusi, I play a role in designing and implementing
                     cloud solutions for various clients, ensuring their infrastructure is secure, scalable and
                     efficient. With a consultative approach, I work closely with the team to deliver the best solutions
                     tailored to each client's business needs. During my time here, I have successfully completed a
                     number of large projects including on-premise infrastructure migration to AWS, cloud security
-                    optimization, and Server monitoring using tools such as Cloudwatch, Grafana, ElasticSearch, which
-                    improved the performance and stability of our clients' systems.
+                    optimization, and server monitoring using tools such as CloudWatch, Grafana, and Elasticsearch,
+                    which improved the performance and stability of our clients' systems.
                 </p>
             </div>
 
@@ -214,14 +249,12 @@
                 <div class="d-flex flex-column flex-md-row justify-content-between mb-4 gap-3">
                     <div>
                         <h4 class="h5 fw-bold mb-1">IT Support</h4>
-                        <div class="fw-bold small uppercase tracking-wider" style="color: var(--primary-orange);">PT
-                            Wellcomm Indo Pratama</div>
+                        <div class="fw-bold small text-uppercase tracking-wider text-orange">PT Wellcomm Indo Pratama</div>
                     </div>
                     <span class="badge bg-white text-dark border px-4 py-2 fw-bold align-self-start">September 2020 -
                         December 2021</span>
                 </div>
-                <p class="text-muted small leading-relaxed border-start border-4 ps-4"
-                    style="border-color: var(--primary-orange) !important;">
+                <p class="text-muted small experience-desc border-start border-4 ps-4">
                     As IT Support at PT Wellcomm Indo Pratama, I am responsible for troubleshooting IT devices,
                     including computers, printers and networks, to ensure the company's daily operations run smoothly. I
                     support staff in resolving technical issues quickly and efficiently, providing proactive solutions,
@@ -239,11 +272,11 @@
             </div>
 
             <div class="filter-container">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="migration">Migration</button>
-                <button class="filter-btn" data-filter="disaster-recovery">Disaster Recovery</button>
-                <button class="filter-btn" data-filter="financial">Financial Systems</button>
-                <button class="filter-btn" data-filter="networking">Networking & Security</button>
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="migration">Migration</button>
+                <button type="button" class="filter-btn" data-filter="disaster-recovery">Disaster Recovery</button>
+                <button type="button" class="filter-btn" data-filter="financial">Financial Systems</button>
+                <button type="button" class="filter-btn" data-filter="networking">Networking & Security</button>
             </div>
 
             <div class="row g-4" id="projects-grid">
@@ -283,7 +316,7 @@
 
                         <div class="p-4">
                             <h4 class="h6 fw-bold mb-2">On-Premise to AWS Migration</h4>
-                            <p class="text-muted small mb-3">Migrated medium-scale(10-50VM) on-premise workloads to AWS,
+                            <p class="text-muted small mb-3">Migrated medium-scale (10–50 VMs) on-premise workloads to AWS,
                                 covering compute, storage, and networking components while ensuring minimal service
                                 disruption and cost efficiency.</p>
                             <div class="tech-stack">
@@ -379,31 +412,31 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <div class="p-3 bg-white border rounded-3 d-flex align-items-center gap-3 shadow-sm">
-                        <i data-lucide="award" class="text-warning"></i>
+                        <i data-lucide="award" class="text-warning" aria-hidden="true"></i>
                         <span class="fw-bold small">AWS Certified Advanced Networking - Specialty</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="p-3 bg-white border rounded-3 d-flex align-items-center gap-3 shadow-sm">
-                        <i data-lucide="award" class="text-warning"></i>
+                        <i data-lucide="award" class="text-warning" aria-hidden="true"></i>
                         <span class="fw-bold small">AWS Certified Solutions Architect - Associate</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="p-3 bg-white border rounded-3 d-flex align-items-center gap-3 shadow-sm">
-                        <i data-lucide="award" class="text-warning"></i>
+                        <i data-lucide="award" class="text-warning" aria-hidden="true"></i>
                         <span class="fw-bold small">Cisco CCNA (Network Associate)</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="p-3 bg-white border rounded-3 d-flex align-items-center gap-3 shadow-sm">
-                        <i data-lucide="award" class="text-warning"></i>
+                        <i data-lucide="award" class="text-warning" aria-hidden="true"></i>
                         <span class="fw-bold small">MikroTik MTCRE (Certified Routing Engineer)</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="p-3 bg-white border rounded-3 d-flex align-items-center gap-3 shadow-sm">
-                        <i data-lucide="award" class="text-warning"></i>
+                        <i data-lucide="award" class="text-warning" aria-hidden="true"></i>
                         <span class="fw-bold small">MikroTik MTCNA (Certified Network Associate)</span>
                     </div>
                 </div>
@@ -418,8 +451,8 @@
             </div>
             <div class="content-card">
                 <h4 class="h5 fw-bold mb-1">Trainer</h4>
-                <div class="text-orange fw-bold small mb-3" style="color: var(--primary-orange);">TekajeCyber ID</div>
-                <p class="text-muted small">Teaching Networking, Cisco, Mikrotik, and Linux Fundamentals to help
+                <div class="text-orange fw-bold small mb-3">TekajeCyber ID</div>
+                <p class="text-muted small">Teaching Networking, Cisco, MikroTik, and Linux Fundamentals to help
                     community members
                     build a strong IT foundation.</p>
             </div>
@@ -450,11 +483,11 @@
         <footer class="footer-cta mt-5">
             <h3 class="fw-bold mb-3">Ready to Build Something?</h3>
             <p class="text-white-50 small mb-4">Let's discuss how I can help optimize your cloud infrastructure.</p>
-            <a href="https://wa.me/6285117486455" target="_blank"
-                class="btn btn-primary-custom d-inline-flex align-items-center gap-3 active:scale-95">
-                <i data-lucide="message-circle"></i> Get In Touch
+            <a href="https://wa.me/6285117486455" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary-custom d-inline-flex align-items-center gap-3">
+                <i data-lucide="message-circle" aria-hidden="true"></i> Get In Touch
             </a>
-            <p class="mt-5 small text-white-50 uppercase tracking-widest" style="font-size: 10px;">© 2024
+            <p class="mt-5 text-white-50 text-uppercase footer-copyright">© <span id="currentYear">2026</span>
                 Muhammad Sigit Laksono</p>
         </footer>
     </main>

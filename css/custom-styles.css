@@ -10,12 +10,36 @@
     --slate-900: #0f172a;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: #ffffff;
     color: var(--slate-900);
     overflow-x: hidden;
-    scroll-behavior: smooth;
+}
+
+.text-orange {
+    color: var(--primary-orange);
+}
+
+.tracking-tighter {
+    letter-spacing: -0.03em;
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+.tracking-wider {
+    letter-spacing: 0.06em;
+}
+
+.sidebar-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
 }
 
 /* --- Sidebar Navigation --- */
@@ -87,6 +111,13 @@ body {
     color: var(--primary-orange);
 }
 
+.nav-link:focus-visible,
+.filter-btn:focus-visible,
+.btn-primary-custom:focus-visible {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 2px;
+}
+
 /* --- Main Content --- */
 main {
     margin-left: 280px;
@@ -96,6 +127,7 @@ main {
 
 section {
     padding-bottom: 5rem;
+    scroll-margin-top: 5.5rem;
 }
 
 .section-title-badge {
@@ -329,6 +361,11 @@ section {
     color: var(--slate-600);
 }
 
+.experience-desc {
+    line-height: 1.75;
+    border-color: var(--primary-orange) !important;
+}
+
 .footer-cta {
     background: var(--slate-900);
     border-radius: 3rem;
@@ -336,6 +373,11 @@ section {
     color: white;
     text-align: center;
     margin-top: 5rem;
+}
+
+.footer-copyright {
+    font-size: 10px;
+    letter-spacing: 0.15em;
 }
 
 .btn-primary-custom {
@@ -346,5 +388,16 @@ section {
     font-weight: 800;
     color: white;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #ea580c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.25);
+}
+
+.btn-primary-custom:active {
+    transform: scale(0.95);
 }

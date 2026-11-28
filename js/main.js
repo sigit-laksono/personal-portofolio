@@ -8,20 +8,30 @@ const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
 const openMenu = () => {
+    if (!sidebar || !overlay) return;
     sidebar.classList.add('active');
     overlay.classList.add('active');
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
 };
 
 const closeMenu = () => {
+    if (!sidebar || !overlay) return;
     sidebar.classList.remove('active');
     overlay.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
 };
 
-menuToggle.addEventListener('click', openMenu);
-closeSidebar.addEventListener('click', closeMenu);
-overlay.addEventListener('click', closeMenu);
+if (menuToggle) menuToggle.addEventListener('click', openMenu);
+if (closeSidebar) closeSidebar.addEventListener('click', closeMenu);
+if (overlay) overlay.addEventListener('click', closeMenu);
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('active')) {
+        closeMenu();
+    }
+});
 
 // Close sidebar when clicking nav links
 document.querySelectorAll('.nav-link').forEach(link => {
@@ -77,20 +87,39 @@ if (projectsSection) {
 }
 
 // Active Navigation on Scroll
-window.addEventListener('scroll', () => {
-    let current = "";
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute('id');
-        }
-    });
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-link');
 
-    document.querySelectorAll('.nav-link').forEach(link => {
+const updateActiveNav = () => {
+    let current = '';
+    const scrollPos = window.scrollY;
+    const reachedBottom = window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 20;
+
+    if (reachedBottom && sections.length > 0) {
+        current = sections[sections.length - 1].getAttribute('id');
+    } else {
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollPos >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+    }
+
+    navLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${current}`) {
             link.classList.add('active');
         }
     });
-});
+};
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+// Dynamic Copyright Year
+const yearEl = document.getElementById('currentYear');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
+
