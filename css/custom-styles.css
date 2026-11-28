@@ -366,6 +366,49 @@ section {
     border-color: var(--primary-orange) !important;
 }
 
+.career-timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--slate-200);
+}
+
+.career-step {
+    position: relative;
+    padding-bottom: 1.75rem;
+}
+
+.career-step:last-child {
+    padding-bottom: 0;
+}
+
+.career-step::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 6px);
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--slate-400);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--slate-200);
+}
+
+.career-step.is-current::before {
+    background-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px #ffedd5;
+}
+
+.career-period {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+.career-desc {
+    line-height: 1.75;
+}
+
 .footer-cta {
     background: var(--slate-900);
     border-radius: 3rem;
