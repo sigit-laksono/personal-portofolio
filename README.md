@@ -1,61 +1,54 @@
 # Personal Portfolio
 
-Personal Portfolio - Fully static website built with HTML, CSS, and JavaScript. Ready to deploy on GitHub Pages or any static hosting.
+Static portfolio website for Muhammad Sigit Laksono, built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
 
 ![Portfolio Screenshot](ScreenShot/Screenshot-1.png)
 
-[🌐 Live Preview](https://sigitlaksono.my.id)
+Live site: [sigitlaksono.my.id](https://sigitlaksono.my.id)
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# Clone repository
 git clone <repository-url>
-
-# Buka langsung di browser
-open index.html
+python3 -m http.server 8000
 ```
 
-## 📁 Struktur
+## Structure
 
-```
+```text
 portfolio/
-├── index.html              # HTML
+├── index.html
+├── DESIGN.md
 ├── css/
-│   └── custom-styles.css   # Styling CSS
+│   └── custom-styles.css
 ├── js/
-│   └── main.js            # JavaScript
-└── img/                   # Images
+│   └── main.js
+├── img/
+└── scripts/
+    └── generate-responsive-images.js
 ```
 
-## 🛠️ Teknologi
+## Stack
 
 - HTML5, CSS3, Vanilla JavaScript
 - Bootstrap 5 (CDN)
-- Lucide Icons (CDN)
+- Lucide Icons (CDN, pinned `1.83.0`)
 
-## ✨ Fitur
+## Features
 
-- Responsive design (mobile, tablet, desktop)
-- Smooth scrolling navigation
-- Filter untuk Skills & Projects
-- Mobile sidebar menu
-- Fast loading
+- Responsive sidebar navigation with mobile drawer and keyboard focus trap
+- Category filters for Skills and Projects with screen-reader status updates
+- Responsive WebP/JPG profile assets
 
-## 📝 Customization
+## Customization
 
-### Change Colors
-Edit colors in `css/custom-styles.css`:
+Edit color tokens in `css/custom-styles.css`:
+
 ```css
 :root {
-    --primary-orange: #f97316;
-    --primary-amber: #f59e0b;
+    --primary-orange: #c2410c;
+    --primary-orange-hover: #9a3412;
 }
 ```
 
-### Change Content
-Edit content in `index.html`
-
-## 🚢 Deploy
-
-Deploy to GitHub Pages or any static hosting platform.
+Edit portfolio content in `index.html`.

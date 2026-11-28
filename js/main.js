@@ -1,92 +1,159 @@
-// Initialize Lucide Icons
-lucide.createIcons();
+if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+}
 
-// Mobile Sidebar Logic
 const menuToggle = document.getElementById('menuToggle');
 const closeSidebar = document.getElementById('closeSidebar');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
+const mobileMedia = window.matchMedia('(max-width: 991.98px)');
+
+const getSidebarFocusable = () => {
+    if (!sidebar) return [];
+    return Array.from(
+        sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.offsetParent !== null);
+};
+
+const syncSidebarAria = () => {
+    if (!sidebar) return;
+    if (mobileMedia.matches) {
+        sidebar.setAttribute('aria-hidden', sidebar.classList.contains('active') ? 'false' : 'true');
+    } else {
+        sidebar.removeAttribute('aria-hidden');
+        sidebar.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+};
 
 const openMenu = () => {
     if (!sidebar || !overlay) return;
     sidebar.classList.add('active');
     overlay.classList.add('active');
+    sidebar.setAttribute('aria-hidden', 'false');
     if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+
+    const focusTarget = closeSidebar || getSidebarFocusable()[0];
+    if (focusTarget) focusTarget.focus();
 };
 
-const closeMenu = () => {
+const closeMenu = (restoreFocus = true) => {
     if (!sidebar || !overlay) return;
+    const wasActive = sidebar.classList.contains('active');
     sidebar.classList.remove('active');
     overlay.classList.remove('active');
+    if (mobileMedia.matches) {
+        sidebar.setAttribute('aria-hidden', 'true');
+    }
     if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+
+    if (restoreFocus && wasActive && menuToggle) {
+        menuToggle.focus();
+    }
 };
 
 if (menuToggle) menuToggle.addEventListener('click', openMenu);
-if (closeSidebar) closeSidebar.addEventListener('click', closeMenu);
-if (overlay) overlay.addEventListener('click', closeMenu);
+if (closeSidebar) closeSidebar.addEventListener('click', () => closeMenu(true));
+if (overlay) overlay.addEventListener('click', () => closeMenu(true));
+mobileMedia.addEventListener('change', syncSidebarAria);
+syncSidebarAria();
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('active')) {
-        closeMenu();
+    if (!sidebar || !sidebar.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
+        closeMenu(true);
+        return;
+    }
+
+    if (e.key === 'Tab') {
+        const focusable = getSidebarFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 });
 
-// Close sidebar when clicking nav links
+// Close drawer without returning focus to #menuToggle so anchor scroll stays on target section.
 document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => closeMenu(false));
 });
 
-// Skills Filter Logic
-const skillsSection = document.getElementById('skills');
-if (skillsSection) {
-    const skillFilterButtons = skillsSection.querySelectorAll('.filter-btn');
-    const skillItems = skillsSection.querySelectorAll('.skill-item');
+const setupFilterSection = ({ sectionId, itemSelector, statusId, emptyId, itemLabel }) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
 
-    skillFilterButtons.forEach(btn => {
+    const filterButtons = section.querySelectorAll('.filter-btn[data-filter]');
+    const items = section.querySelectorAll(itemSelector);
+    const statusEl = document.getElementById(statusId);
+    const emptyEl = document.getElementById(emptyId);
+    const resetBtn = section.querySelector('.filter-reset');
+
+    const applyFilter = (filterValue, activeLabel) => {
+        filterButtons.forEach(btn => {
+            const isActive = btn.getAttribute('data-filter') === filterValue;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        let visibleCount = 0;
+        items.forEach(item => {
+            const matches = filterValue === 'all' || item.getAttribute('data-category') === filterValue;
+            item.classList.toggle('hidden', !matches);
+            if (matches) visibleCount += 1;
+        });
+
+        if (emptyEl) {
+            emptyEl.classList.toggle('d-none', visibleCount > 0);
+        }
+        if (statusEl) {
+            statusEl.textContent = `Showing ${visibleCount} ${itemLabel} for ${activeLabel}.`;
+        }
+    };
+
+    filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            skillFilterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            skillItems.forEach(item => {
-                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
+            applyFilter(btn.getAttribute('data-filter'), btn.textContent.trim());
         });
     });
-}
 
-// Projects Filter Logic
-const projectsSection = document.getElementById('projects');
-if (projectsSection) {
-    const projectFilterButtons = projectsSection.querySelectorAll('.filter-btn');
-    const projectItems = projectsSection.querySelectorAll('.project-item');
-
-    projectFilterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            projectFilterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            projectItems.forEach(item => {
-                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            applyFilter('all', 'All');
+            const allBtn = section.querySelector('.filter-btn[data-filter="all"]');
+            if (allBtn) allBtn.focus();
         });
-    });
-}
+    }
+};
 
-// Active Navigation on Scroll
+setupFilterSection({
+    sectionId: 'skills',
+    itemSelector: '.skill-item',
+    statusId: 'skills-status',
+    emptyId: 'skills-empty',
+    itemLabel: 'skills'
+});
+
+setupFilterSection({
+    sectionId: 'projects',
+    itemSelector: '.project-item',
+    statusId: 'projects-status',
+    emptyId: 'projects-empty',
+    itemLabel: 'projects'
+});
+
 const sections = document.querySelectorAll('section');
 const navLinks = document.querySelectorAll('.nav-link');
 
@@ -107,9 +174,12 @@ const updateActiveNav = () => {
     }
 
     navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
+        const isCurrent = link.getAttribute('href') === `#${current}`;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
         }
     });
 };
@@ -117,9 +187,9 @@ const updateActiveNav = () => {
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 updateActiveNav();
 
-// Dynamic Copyright Year
 const yearEl = document.getElementById('currentYear');
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
 }
+
 
